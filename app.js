@@ -190,6 +190,9 @@ function onResults(results) {
 
   modeLabel.textContent = `MODE: ${mode}`;
 }
+let facingMode = "user"; // "user" = front camera, "environment" = rear camera
+let activeStream = null;
+let animFrameId = null;
 
 const hands = new Hands({
   locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`,
@@ -204,21 +207,45 @@ hands.setOptions({
 
 hands.onResults(onResults);
 
+async function processFrame() {
+  if (videoElement.readyState >= 2) {
+    await hands.send({ image: videoElement });
+  }
+  animFrameId = requestAnimationFrame(processFrame);
+}
+
 async function startCamera() {
   try {
-    const camera = new Camera(videoElement, {
-      onFrame: async () => {
-        await hands.send({ image: videoElement });
+    if (animFrameId) cancelAnimationFrame(animFrameId);
+    if (activeStream) {
+      activeStream.getTracks().forEach((track) => track.stop());
+    }
+
+    activeStream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: facingMode,
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
       },
-      width: 1280,
-      height: 720,
+      audio: false,
     });
-    await camera.start();
+
+    videoElement.srcObject = activeStream;
+    await videoElement.play();
+    processFrame();
   } catch (err) {
     modeLabel.textContent = "CAMERA BLOCKED";
+    overlayMsg.classList.remove("hidden");
     overlayText.textContent =
-      "Camera permission denied or unavailable. Allow webcam access in your browser settings and reload.";
+      "Camera access denied or unavailable. Open via HTTPS and allow camera permission in browser settings.";
   }
 }
+
+document.getElementById("flipCamBtn").addEventListener("click", () => {
+  facingMode = facingMode === "user" ? "environment" : "user";
+  prevX = 0;
+  prevY = 0;
+  startCamera();
+});
 
 startCamera();
