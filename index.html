@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirCanvas — Mid-Air Gesture Drawing</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/favicon.svg" alt="AirCanvas" width="28" height="28" />
+      <span>AirCanvas</span>
+    </div>
+
+    <div class="status-pill">
+      <span class="dot" id="statusDot"></span>
+      <span id="modeLabel">LOADING MODEL...</span>
+    </div>
+
+    <div class="actions">
+      <button id="skeletonToggle" class="btn btn-secondary" type="button">Skeleton: ON</button>
+      <button id="clearBtn" class="btn btn-secondary" type="button">Clear (C)</button>
+      <button id="saveBtn" class="btn btn-primary" type="button">Save PNG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="palette-bar" id="paletteBar">
+      <button class="swatch active" data-color="#e6beff" data-name="LAVENDER" type="button">
+        <span class="swatch-dot" style="background:#e6beff;"></span> Lavender
+      </button>
+      <button class="swatch" data-color="#78c8ff" data-name="SKY BLUE" type="button">
+        <span class="swatch-dot" style="background:#78c8ff;"></span> Sky Blue
+      </button>
+      <button class="swatch" data-color="#ff7878" data-name="SOFT RED" type="button">
+        <span class="swatch-dot" style="background:#ff7878;"></span> Soft Red
+      </button>
+      <button class="swatch" data-color="#ffc8b4" data-name="PEACH" type="button">
+        <span class="swatch-dot" style="background:#ffc8b4;"></span> Peach
+      </button>
+      <button class="swatch" data-color="ERASER" data-name="ERASER" type="button">
+        <span class="swatch-dot eraser-dot"></span> Eraser
+      </button>
+    </div>
+
+    <div class="stage-wrap">
+      <video id="videoInput" playsinline autoplay muted></video>
+      <canvas id="outputCanvas"></canvas>
+      <div class="overlay-msg" id="overlayMsg">
+        <p id="overlayText">Allow camera access to start drawing in mid-air...</p>
+      </div>
+    </div>
+
+    <footer class="guide-bar">
+      <span><strong>☝️ Index Finger Up:</strong> Draw / Erase</span>
+      <span><strong>✌️ Index + Middle Up:</strong> Hover Top Palette to Pick Color</span>
+      <span><strong>⌨️ C Key:</strong> Clear Canvas</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

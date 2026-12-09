@@ -17,7 +17,6 @@ hands = mp_hands.Hands(
 canvas = None
 prev_x, prev_y = 0, 0
 
-# Colors (BGR)
 colors = [
     (230, 190, 255),  # Lavender Purple 
     (255, 200, 120),  # Sky Blue 
@@ -26,6 +25,7 @@ colors = [
     (0, 0, 0)         # Eraser 
 ]
 color_names = ["LAVENDER", "SKY BLUE", "RED", "PEACH", "ERASER"]
+
 current_color = colors[0]
 
 def fingers_up(hand):
